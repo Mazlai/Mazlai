@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="410" height="145" viewBox="0 0 410 145" role="img" aria-label="DevForDocker: A full container architecture, built without ready-made images. Docker, Nginx, Angular, PHP.">
+    <style>
+        text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; }
+        .title { font-size: 18px; font-weight: 600; fill: #f4f4f5; }
+        .line { font-size: 14px; fill: #a1a1aa; }
+        .stack { font-size: 12.5px; font-weight: 500; fill: #38bdf8; }
+        .swing { animation: swing 5s cubic-bezier(.37, 0, .63, 1) infinite alternate; }
+        .near { animation: near 10s step-end infinite; }
+        .ring { transform-origin: 62px 70px; animation: turn 40s linear infinite; }
+        .beam { transform-origin: 62px 70px; transform: rotate(28deg); animation: pulse 2.4s ease-in-out infinite; }
+        .flow { animation: flow 3s linear infinite; }
+        .float { animation: float 5s ease-in-out infinite alternate; }
+        @keyframes swing { from { transform: translateX(-50px); } to { transform: translateX(50px); } }
+        @keyframes near { 0% { opacity: 1; } 50% { opacity: 0; } }
+        @keyframes turn { to { transform: rotate(360deg); } }
+        @keyframes pulse { 50% { opacity: .35; } }
+        @keyframes flow { to { stroke-dashoffset: -19; } }
+        @keyframes float { from { transform: translateY(-4px); } to { transform: translateY(5px); } }
+        @media (prefers-reduced-motion: reduce) { * { animation-play-state: paused !important; } }
+    </style>
+    <defs>
+        <radialGradient id="aura" gradientUnits="userSpaceOnUse" cx="62" cy="70" r="190"><stop stop-color="#38bdf8" stop-opacity=".2"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></radialGradient>
+        <radialGradient id="halo"><stop offset=".66" stop-color="#38bdf8" stop-opacity=".5"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></radialGradient>
+        <radialGradient id="body" cx=".28" cy=".28" r=".85"><stop stop-color="#c5edff"/><stop offset=".45" stop-color="#3b94d8"/><stop offset="1" stop-color="#0f3462"/></radialGradient>
+        <radialGradient id="shade" cx=".2" cy=".24" r=".98"><stop offset=".4" stop-color="#0b0b0c" stop-opacity="0"/><stop offset=".88" stop-color="#0b0b0c" stop-opacity="0.92"/></radialGradient>
+        <clipPath id="disc"><circle cx="62" cy="70" r="32"/></clipPath>
+        <clipPath id="panel"><rect width="410" height="140" rx="14"/></clipPath>
+    </defs>
+    <g clip-path="url(#panel)">
+        <rect width="410" height="140" fill="#0e0e10"/>
+        <rect width="410" height="140" fill="url(#aura)"/>
+        <g fill="#fff"><circle cx="0.8" cy="61.3" r="0.8" opacity="0.5"/><circle cx="319.5" cy="19.4" r="0.9" opacity="0.4"/><circle cx="95.9" cy="131" r="1" opacity="0.3"/><circle cx="82.3" cy="109.5" r="0.9" opacity="0.4"/><circle cx="17.3" cy="116.1" r="0.8" opacity="0.2"/><circle cx="72.8" cy="42.3" r="0.5" opacity="0.3"/><circle cx="113.8" cy="75.6" r="0.6" opacity="0.4"/><circle cx="87" cy="81.3" r="0.6" opacity="0.3"/><circle cx="331.1" cy="8.5" r="0.8" opacity="0.5"/><circle cx="91.2" cy="56.3" r="0.8" opacity="0.2"/><circle cx="366.6" cy="135.8" r="0.4" opacity="0.2"/><circle cx="347.8" cy="134.7" r="0.9" opacity="0.5"/><circle cx="199.8" cy="16.9" r="0.6" opacity="0.3"/></g>
+        <g class="swing" style="animation-duration:6s;animation-delay:-2s"><circle cx="62" cy="62" r="5" fill="#d7f2ff"/></g>
+        <circle cx="62" cy="70" r="48" fill="url(#halo)"/>
+        <circle cx="62" cy="70" r="32" fill="url(#body)"/>
+        <g clip-path="url(#disc)"><g opacity=".9"><rect x="34" y="52" width="11" height="10" rx="1.500" fill="#0f3462" opacity=".75"/><rect x="47" y="52" width="11" height="10" rx="1.500" fill="#1f66a8" opacity=".75"/><rect x="60" y="52" width="11" height="10" rx="1.500" fill="#8fd6ff" opacity=".75"/><rect x="73" y="52" width="11" height="10" rx="1.500" fill="#0f3462" opacity=".75"/><rect x="40" y="64" width="11" height="10" rx="1.500" fill="#0f3462" opacity=".75"/><rect x="53" y="64" width="11" height="10" rx="1.500" fill="#1f66a8" opacity=".75"/><rect x="66" y="64" width="11" height="10" rx="1.500" fill="#8fd6ff" opacity=".75"/><rect x="79" y="64" width="11" height="10" rx="1.500" fill="#0f3462" opacity=".75"/><rect x="34" y="76" width="11" height="10" rx="1.500" fill="#0f3462" opacity=".75"/><rect x="47" y="76" width="11" height="10" rx="1.500" fill="#1f66a8" opacity=".75"/><rect x="60" y="76" width="11" height="10" rx="1.500" fill="#8fd6ff" opacity=".75"/><rect x="73" y="76" width="11" height="10" rx="1.500" fill="#0f3462" opacity=".75"/></g></g>
+        <circle cx="62" cy="70" r="32.3" fill="url(#shade)"/>
+        <g class="near" style="animation-duration:12s;animation-delay:-2s"><g class="swing" style="animation-duration:6s;animation-delay:-2s"><circle cx="62" cy="62" r="5" fill="#d7f2ff"/></g></g>
+    </g>
+    <rect x=".5" y=".5" width="409" height="139" rx="13.5" fill="none" stroke="#fff" stroke-opacity=".12"/>
+    <text class="title" x="126" y="42">DevForDocker</text>
+    <text class="line" x="126" y="67">A full container architecture,</text>
+    <text class="line" x="126" y="87">built without ready-made images.</text>
+    <text class="stack" x="126" y="114">Docker, Nginx, Angular, PHP</text>
+</svg>

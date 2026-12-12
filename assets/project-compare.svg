@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="410" height="145" viewBox="0 0 410 145" role="img" aria-label="CompARE: Research web app that gathers and compares data on neutron stars. Django, Python, AJAX.">
+    <style>
+        text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; }
+        .title { font-size: 18px; font-weight: 600; fill: #f4f4f5; }
+        .line { font-size: 14px; fill: #a1a1aa; }
+        .stack { font-size: 12.5px; font-weight: 500; fill: #8ab8ff; }
+        .swing { animation: swing 5s cubic-bezier(.37, 0, .63, 1) infinite alternate; }
+        .near { animation: near 10s step-end infinite; }
+        .ring { transform-origin: 62px 70px; animation: turn 40s linear infinite; }
+        .beam { transform-origin: 62px 70px; transform: rotate(28deg); animation: pulse 2.4s ease-in-out infinite; }
+        .flow { animation: flow 3s linear infinite; }
+        .float { animation: float 5s ease-in-out infinite alternate; }
+        @keyframes swing { from { transform: translateX(-50px); } to { transform: translateX(50px); } }
+        @keyframes near { 0% { opacity: 1; } 50% { opacity: 0; } }
+        @keyframes turn { to { transform: rotate(360deg); } }
+        @keyframes pulse { 50% { opacity: .35; } }
+        @keyframes flow { to { stroke-dashoffset: -19; } }
+        @keyframes float { from { transform: translateY(-4px); } to { transform: translateY(5px); } }
+        @media (prefers-reduced-motion: reduce) { * { animation-play-state: paused !important; } }
+    </style>
+    <defs>
+        <radialGradient id="aura" gradientUnits="userSpaceOnUse" cx="62" cy="70" r="190"><stop stop-color="#8ab8ff" stop-opacity=".2"/><stop offset="1" stop-color="#8ab8ff" stop-opacity="0"/></radialGradient>
+        <radialGradient id="halo"><stop offset=".66" stop-color="#8ab8ff" stop-opacity=".5"/><stop offset="1" stop-color="#8ab8ff" stop-opacity="0"/></radialGradient>
+        <radialGradient id="body" cx=".28" cy=".28" r=".85"><stop stop-color="#ffffff"/><stop offset=".45" stop-color="#cfe3ff"/><stop offset="1" stop-color="#6f9fe8"/></radialGradient>
+        <radialGradient id="shade" cx=".2" cy=".24" r=".98"><stop offset=".4" stop-color="#0b0b0c" stop-opacity="0"/><stop offset=".88" stop-color="#0b0b0c" stop-opacity="0.35"/></radialGradient>
+        <clipPath id="disc"><circle cx="62" cy="70" r="17"/></clipPath>
+        <clipPath id="panel"><rect width="410" height="140" rx="14"/></clipPath>
+        <linearGradient id="beam" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#8ab8ff" stop-opacity="0"/><stop offset=".5" stop-color="#e4efff" stop-opacity=".95"/><stop offset="1" stop-color="#8ab8ff" stop-opacity="0"/></linearGradient>
+    </defs>
+    <g clip-path="url(#panel)">
+        <rect width="410" height="140" fill="#0e0e10"/>
+        <rect width="410" height="140" fill="url(#aura)"/>
+        <g fill="#fff"><circle cx="0.3" cy="135.8" r="0.9" opacity="0.6"/><circle cx="197.5" cy="129.5" r="0.6" opacity="0.6"/><circle cx="334.5" cy="8" r="0.9" opacity="0.3"/><circle cx="253.3" cy="20.4" r="0.9" opacity="0.3"/><circle cx="30.6" cy="98.1" r="0.9" opacity="0.2"/><circle cx="0.5" cy="133.1" r="0.6" opacity="0.5"/><circle cx="261.4" cy="2.3" r="0.8" opacity="0.3"/><circle cx="112" cy="96.1" r="0.8" opacity="0.5"/><circle cx="132.6" cy="127.6" r="1" opacity="0.2"/><circle cx="321.6" cy="133.3" r="0.5" opacity="0.3"/><circle cx="101.1" cy="99.6" r="0.7" opacity="0.7"/><circle cx="87.9" cy="22" r="0.5" opacity="0.3"/><circle cx="4.3" cy="40.4" r="1" opacity="0.2"/><circle cx="389.8" cy="120.4" r="0.5" opacity="0.6"/></g>
+        <g class="beam"><path d="M62 70L53 8h18zM62 70L53 132h18z" fill="url(#beam)"/></g>
+        <g fill="none" stroke="#8ab8ff" stroke-opacity=".35"><ellipse cx="62" cy="70" rx="40" ry="15" transform="rotate(28 62 70)"/><ellipse cx="62" cy="70" rx="31" ry="23" transform="rotate(28 62 70)"/></g>
+        <circle cx="62" cy="70" r="25.5" fill="url(#halo)"/>
+        <circle cx="62" cy="70" r="17" fill="url(#body)"/>
+        <g clip-path="url(#disc)"></g>
+        <circle cx="62" cy="70" r="17.3" fill="url(#shade)"/>
+    </g>
+    <rect x=".5" y=".5" width="409" height="139" rx="13.5" fill="none" stroke="#fff" stroke-opacity=".12"/>
+    <text class="title" x="126" y="42">CompARE</text>
+    <text class="line" x="126" y="67">Research web app that gathers and</text>
+    <text class="line" x="126" y="87">compares data on neutron stars.</text>
+    <text class="stack" x="126" y="114">Django, Python, AJAX</text>
+</svg>

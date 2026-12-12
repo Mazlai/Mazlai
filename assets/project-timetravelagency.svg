@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="410" height="145" viewBox="0 0 410 145" role="img" aria-label="TimeTravelAgency: Trips through time, sold with the help of an AI travel adviser. Next.js, React, Mistral AI.">
+    <style>
+        text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; }
+        .title { font-size: 18px; font-weight: 600; fill: #f4f4f5; }
+        .line { font-size: 14px; fill: #a1a1aa; }
+        .stack { font-size: 12.5px; font-weight: 500; fill: #fb923c; }
+        .swing { animation: swing 5s cubic-bezier(.37, 0, .63, 1) infinite alternate; }
+        .near { animation: near 10s step-end infinite; }
+        .ring { transform-origin: 62px 70px; animation: turn 40s linear infinite; }
+        .beam { transform-origin: 62px 70px; transform: rotate(28deg); animation: pulse 2.4s ease-in-out infinite; }
+        .flow { animation: flow 3s linear infinite; }
+        .float { animation: float 5s ease-in-out infinite alternate; }
+        @keyframes swing { from { transform: translateX(-50px); } to { transform: translateX(50px); } }
+        @keyframes near { 0% { opacity: 1; } 50% { opacity: 0; } }
+        @keyframes turn { to { transform: rotate(360deg); } }
+        @keyframes pulse { 50% { opacity: .35; } }
+        @keyframes flow { to { stroke-dashoffset: -19; } }
+        @keyframes float { from { transform: translateY(-4px); } to { transform: translateY(5px); } }
+        @media (prefers-reduced-motion: reduce) { * { animation-play-state: paused !important; } }
+    </style>
+    <defs>
+        <radialGradient id="aura" gradientUnits="userSpaceOnUse" cx="62" cy="70" r="190"><stop stop-color="#fb923c" stop-opacity=".2"/><stop offset="1" stop-color="#fb923c" stop-opacity="0"/></radialGradient>
+        <radialGradient id="halo"><stop offset=".66" stop-color="#fb923c" stop-opacity=".5"/><stop offset="1" stop-color="#fb923c" stop-opacity="0"/></radialGradient>
+        <radialGradient id="body" cx=".28" cy=".28" r=".85"><stop stop-color="#ffd9a0"/><stop offset=".45" stop-color="#e08a3c"/><stop offset="1" stop-color="#7a3b12"/></radialGradient>
+        <radialGradient id="shade" cx=".2" cy=".24" r=".98"><stop offset=".4" stop-color="#0b0b0c" stop-opacity="0"/><stop offset=".88" stop-color="#0b0b0c" stop-opacity="0.92"/></radialGradient>
+        <clipPath id="disc"><circle cx="62" cy="70" r="26"/></clipPath>
+        <clipPath id="panel"><rect width="410" height="140" rx="14"/></clipPath>
+    </defs>
+    <g clip-path="url(#panel)">
+        <rect width="410" height="140" fill="#0e0e10"/>
+        <rect width="410" height="140" fill="url(#aura)"/>
+        <g fill="#fff"><circle cx="0.5" cy="98.5" r="0.8" opacity="0.5"/><circle cx="371.7" cy="18" r="0.9" opacity="0.2"/><circle cx="34.4" cy="31.4" r="0.6" opacity="0.6"/><circle cx="44.8" cy="98.6" r="0.9" opacity="0.4"/><circle cx="253.2" cy="132.1" r="0.5" opacity="0.6"/><circle cx="312.2" cy="16.9" r="0.5" opacity="0.4"/><circle cx="205.2" cy="139" r="0.5" opacity="0.7"/><circle cx="408.8" cy="1.1" r="0.7" opacity="0.6"/><circle cx="95.4" cy="50.3" r="0.6" opacity="0.4"/><circle cx="112.9" cy="15.9" r="0.4" opacity="0.7"/><circle cx="109.8" cy="34.5" r="0.5" opacity="0.5"/><circle cx="156.3" cy="23.6" r="0.8" opacity="0.4"/><circle cx="107.3" cy="36.9" r="0.8" opacity="0.2"/><circle cx="106.9" cy="122.5" r="0.7" opacity="0.5"/></g>
+        <g transform="rotate(-18 62 70)"><path d="M16 70a46 13 0 0 1 92 0" fill="none" stroke="#f5c98a" stroke-width="4" opacity=".55"/></g>
+        <circle cx="62" cy="70" r="39" fill="url(#halo)"/>
+        <circle cx="62" cy="70" r="26" fill="url(#body)"/>
+        <g clip-path="url(#disc)"><g fill="none"><path d="M30 58q16 5 34 0t34 2" stroke="#8a4312" stroke-width="5" opacity=".5"/><path d="M30 72q18-5 34 0t34-1" stroke="#ffe6bd" stroke-width="4" opacity=".4"/><path d="M30 85q16 4 34 0t34 1" stroke="#8a4312" stroke-width="5" opacity=".5"/></g></g>
+        <circle cx="62" cy="70" r="26.3" fill="url(#shade)"/>
+        <g transform="rotate(-18 62 70)" fill="none"><path d="M16 70a46 13 0 0 0 92 0" stroke="#f5c98a" stroke-width="4"/><path class="flow" d="M16 70a46 13 0 0 0 92 0" stroke="#fff6e5" stroke-width="4" stroke-dasharray="1.500 8"/></g>
+    </g>
+    <rect x=".5" y=".5" width="409" height="139" rx="13.5" fill="none" stroke="#fff" stroke-opacity=".12"/>
+    <text class="title" x="126" y="42">TimeTravelAgency</text>
+    <text class="line" x="126" y="67">Trips through time, sold with the</text>
+    <text class="line" x="126" y="87">help of an AI travel adviser.</text>
+    <text class="stack" x="126" y="114">Next.js, React, Mistral AI</text>
+</svg>

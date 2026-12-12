@@ -1,0 +1,41 @@
+# Redraws the "My year in orbit" panel of the README every day.
+# The images live alone on the "output" branch, so the history of main stays clean.
+name: Orbit
+
+on:
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/orbit.mjs
+      - .github/workflows/orbit.yml
+
+permissions:
+  contents: write
+
+concurrency: orbit
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Draw the panels
+        run: node scripts/orbit.mjs dist
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      - name: Replace the output branch
+        working-directory: dist
+        run: |
+          git init --quiet --initial-branch=output
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add orbit.svg orbit-mobile.svg
+          git commit --quiet --message 'Update the contribution orbit'
+          git push --quiet --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" output
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

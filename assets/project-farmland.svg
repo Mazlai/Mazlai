@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="410" height="145" viewBox="0 0 410 145" role="img" aria-label="FarmLand 2.0: Livestock and equipment tracking for farmers, on any device. Angular, Node.js, PostgreSQL.">
+    <style>
+        text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; }
+        .title { font-size: 18px; font-weight: 600; fill: #f4f4f5; }
+        .line { font-size: 14px; fill: #a1a1aa; }
+        .stack { font-size: 12.5px; font-weight: 500; fill: #4ade80; }
+        .swing { animation: swing 5s cubic-bezier(.37, 0, .63, 1) infinite alternate; }
+        .near { animation: near 10s step-end infinite; }
+        .ring { transform-origin: 62px 70px; animation: turn 40s linear infinite; }
+        .beam { transform-origin: 62px 70px; transform: rotate(28deg); animation: pulse 2.4s ease-in-out infinite; }
+        .flow { animation: flow 3s linear infinite; }
+        .float { animation: float 5s ease-in-out infinite alternate; }
+        @keyframes swing { from { transform: translateX(-50px); } to { transform: translateX(50px); } }
+        @keyframes near { 0% { opacity: 1; } 50% { opacity: 0; } }
+        @keyframes turn { to { transform: rotate(360deg); } }
+        @keyframes pulse { 50% { opacity: .35; } }
+        @keyframes flow { to { stroke-dashoffset: -19; } }
+        @keyframes float { from { transform: translateY(-4px); } to { transform: translateY(5px); } }
+        @media (prefers-reduced-motion: reduce) { * { animation-play-state: paused !important; } }
+    </style>
+    <defs>
+        <radialGradient id="aura" gradientUnits="userSpaceOnUse" cx="62" cy="70" r="190"><stop stop-color="#4ade80" stop-opacity=".2"/><stop offset="1" stop-color="#4ade80" stop-opacity="0"/></radialGradient>
+        <radialGradient id="halo"><stop offset=".66" stop-color="#4ade80" stop-opacity=".5"/><stop offset="1" stop-color="#4ade80" stop-opacity="0"/></radialGradient>
+        <radialGradient id="body" cx=".28" cy=".28" r=".85"><stop stop-color="#b8f0a6"/><stop offset=".45" stop-color="#4b9e55"/><stop offset="1" stop-color="#173f2a"/></radialGradient>
+        <radialGradient id="shade" cx=".2" cy=".24" r=".98"><stop offset=".4" stop-color="#0b0b0c" stop-opacity="0"/><stop offset=".88" stop-color="#0b0b0c" stop-opacity="0.92"/></radialGradient>
+        <clipPath id="disc"><circle cx="62" cy="70" r="32"/></clipPath>
+        <clipPath id="panel"><rect width="410" height="140" rx="14"/></clipPath>
+    </defs>
+    <g clip-path="url(#panel)">
+        <rect width="410" height="140" fill="#0e0e10"/>
+        <rect width="410" height="140" fill="url(#aura)"/>
+        <g fill="#fff"><circle cx="0.6" cy="79.9" r="0.8" opacity="0.5"/><circle cx="89.3" cy="113.1" r="0.7" opacity="0.7"/><circle cx="350.5" cy="137.7" r="0.9" opacity="0.7"/><circle cx="13.1" cy="89.7" r="0.9" opacity="0.7"/><circle cx="6.4" cy="82.3" r="0.8" opacity="0.4"/><circle cx="35.8" cy="21.7" r="0.9" opacity="0.5"/><circle cx="12.5" cy="74.4" r="0.7" opacity="0.5"/><circle cx="113.4" cy="45.7" r="0.8" opacity="0.3"/><circle cx="303.4" cy="127.9" r="0.6" opacity="0.4"/><circle cx="183.8" cy="125.6" r="0.5" opacity="0.5"/><circle cx="32" cy="16.4" r="0.9" opacity="0.5"/><circle cx="89.8" cy="45.3" r="0.5" opacity="0.2"/><circle cx="158.2" cy="23.5" r="0.8" opacity="0.5"/><circle cx="98.5" cy="137.9" r="0.6" opacity="0.7"/></g>
+        <g class="swing" style="animation-duration:5s;animation-delay:0s"><circle cx="62" cy="76" r="4.5" fill="#f1e6b8"/></g>
+        <circle cx="62" cy="70" r="48" fill="url(#halo)"/>
+        <circle cx="62" cy="70" r="32" fill="url(#body)"/>
+        <g clip-path="url(#disc)"><g transform="rotate(-16 62 70)"><path d="M28 38h30v22H28z" fill="#e2c15c" opacity=".75"/><path d="M60 38h40v16H60z" fill="#2c7440" opacity=".8"/><path d="M60 56h22v26H60z" fill="#a5d66a" opacity=".7"/><path d="M28 62h30v30H28z" fill="#2c7440" opacity=".7"/><path d="M84 56h20v26H84zM60 84h40v20H60z" fill="#c9a844" opacity=".6"/><path d="M31 41h24M31 46h24M31 51h24M31 56h24M63 61h16M63 66h16M63 71h16M63 76h16" stroke="#173f2a" stroke-opacity=".35"/></g></g>
+        <circle cx="62" cy="70" r="32.3" fill="url(#shade)"/>
+        <g class="near" style="animation-duration:10s;animation-delay:0s"><g class="swing" style="animation-duration:5s;animation-delay:0s"><circle cx="62" cy="76" r="4.5" fill="#f1e6b8"/></g></g>
+    </g>
+    <rect x=".5" y=".5" width="409" height="139" rx="13.5" fill="none" stroke="#fff" stroke-opacity=".12"/>
+    <text class="title" x="126" y="42">FarmLand 2.0</text>
+    <text class="line" x="126" y="67">Livestock and equipment tracking</text>
+    <text class="line" x="126" y="87">for farmers, on any device.</text>
+    <text class="stack" x="126" y="114">Angular, Node.js, PostgreSQL</text>
+</svg>
