@@ -58,6 +58,20 @@ async function fetchContributions() {
     return data.user.contributionsCollection;
 }
 
+/** Longest and current runs of consecutive active days. Today may still be empty without ending the current one. */
+function measureStreaks(days) {
+    let longest = 0;
+    let run = 0;
+    let current = 0;
+    days.forEach((day, index) => {
+        const isToday = index === days.length - 1;
+        run = day.contributionCount > 0 ? run + 1 : 0;
+        longest = Math.max(longest, run);
+        if (run || !isToday) current = run;
+    });
+    return { longest, current };
+}
+
 function summarise({ contributionCalendar, commitContributionsByRepository }) {
     const { weeks, totalContributions } = contributionCalendar;
     const days = weeks.flatMap((week) => week.contributionDays);
@@ -77,7 +91,14 @@ function summarise({ contributionCalendar, commitContributionsByRepository }) {
     const languages = ranked.slice(0, MAX_LANGUAGES);
     if (others) languages.push(['Other', others]);
 
-    return { weeks, total: totalContributions, activeDays: activeDays.length, busiest, languages };
+    return {
+        weeks,
+        total: totalContributions,
+        activeDays: activeDays.length,
+        busiest,
+        streaks: measureStreaks(days),
+        languages,
+    };
 }
 
 /*---| Drawing |---*/
@@ -101,7 +122,7 @@ function drawSky(width, height, [left, top, blockWidth]) {
     const random = createRandom(77);
     return Array.from({ length: Math.round((width * height) / 4200) }, () => {
         const [x, y, size, opacity] = [random() * width, random() * height, random(), random()];
-        if (x > left - 8 && x < left + blockWidth && y > top - 8 && y < top + 260) return '';
+        if (x > left - 8 && x < left + blockWidth && y > top - 8 && y < top + 280) return '';
         return `<circle cx="${round(x)}" cy="${round(y)}" r="${round(0.4 + size * 0.5)}" opacity="${round(0.15 + opacity * 0.35)}"/>`;
     }).join('');
 }
@@ -170,7 +191,7 @@ function drawOrbit(weeks, cx, cy) {
 }
 
 function drawFigures(summary, x, y, width) {
-    const { total, activeDays, busiest, languages } = summary;
+    const { total, activeDays, busiest, streaks, languages } = summary;
     const sum = languages.reduce((all, [, count]) => all + count, 0);
 
     let bar = '';
@@ -181,11 +202,11 @@ function drawFigures(summary, x, y, width) {
     languages.forEach(([name, count], index) => {
         const color = LANGUAGE_COLORS[name === 'Other' ? LANGUAGE_COLORS.length - 1 : index];
         const length = (count / sum) * width;
-        bar += `<rect x="${round(x + offset)}" y="${y + 150}" width="${round(Math.max(1, length - 2))}" height="8" fill="${color}"/>`;
+        bar += `<rect x="${round(x + offset)}" y="${y + 172}" width="${round(Math.max(1, length - 2))}" height="8" fill="${color}"/>`;
         offset += length;
 
         const left = x + (index % columns) * columnWidth;
-        const top = y + 182 + Math.floor(index / columns) * 24;
+        const top = y + 204 + Math.floor(index / columns) * 24;
         legend += `<circle cx="${round(left + 4)}" cy="${top - 4}" r="4" fill="${color}"/>`
             + `<text class="legend" x="${round(left + 14)}" y="${top}">${escape(name)}</text>`;
     });
@@ -193,20 +214,24 @@ function drawFigures(summary, x, y, width) {
     const peak = busiest
         ? `${formatDate(busiest.date, { day: 'numeric', month: 'long' })}, with ${busiest.contributionCount}`
         : 'still to come';
+    const inDays = (count) => `${count} day${count > 1 ? 's' : ''}`;
+    const streak = `Longest streak: ${inDays(streaks.longest)}.`
+        + (streaks.current ? ` Current one: ${inDays(streaks.current)}.` : '');
 
     return `
     <text class="total" x="${x - 2}" y="${y + 40}" fill="url(#accent)">${total.toLocaleString('en-GB')}</text>
     <text class="lead" x="${x}" y="${y + 68}">contributions in the last 12 months</text>
     <text class="note" x="${x}" y="${y + 92}">${activeDays} active days. Busiest: ${peak}.</text>
-    <text class="label" x="${x}" y="${y + 138}">Commits by main language of the repository</text>
-    <clipPath id="bar"><rect x="${x}" y="${y + 150}" width="${width - 2}" height="8" rx="4"/></clipPath>
+    <text class="note" x="${x}" y="${y + 114}">${streak}</text>
+    <text class="label" x="${x}" y="${y + 160}">Commits by main language of the repository</text>
+    <clipPath id="bar"><rect x="${x}" y="${y + 172}" width="${width - 2}" height="8" rx="4"/></clipPath>
     <g clip-path="url(#bar)">${bar}</g>
     ${legend}`;
 }
 
 function drawPanel(summary, { width, height, orbit, figures, captionLines, captionY }) {
     const [cx, cy] = orbit;
-    const description = `${summary.total} contributions in the last 12 months, over ${summary.activeDays} active days. `
+    const description = `${summary.total} contributions in the last 12 months, over ${summary.activeDays} active days, with a longest streak of ${summary.streaks.longest}. `
         + `Languages by commits: ${summary.languages.map(([name]) => name).join(', ')}.`;
 
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${escape(description)}">
@@ -255,17 +280,17 @@ await writeFile(join(OUTPUT, 'orbit.svg'), drawPanel(summary, {
     width: 860,
     height: 360,
     orbit: [205, 180],
-    figures: [436, 46, 370],
+    figures: [436, 38, 370],
     captionLines: ['Each star is an active day: the bigger, the busier.'],
-    captionY: 312,
+    captionY: 318,
 }));
 await writeFile(join(OUTPUT, 'orbit-mobile.svg'), drawPanel(summary, {
     width: 420,
-    height: 660,
+    height: 680,
     orbit: [210, 190],
     figures: [32, 372, 356],
     captionLines: ['Each star is an active day:', 'the bigger, the busier.'],
-    captionY: 614,
+    captionY: 634,
 }));
 
 console.log(`${summary.total} contributions, ${summary.activeDays} active days, written to ${OUTPUT}`);

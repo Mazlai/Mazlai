@@ -19,6 +19,8 @@ I'm a full-stack developer at **VAL Software** in Toulouse, France, where I stay
 
 Away from the keyboard, you'll find me travelling, playing video games, or watching Stade Toulousain, tennis and F1.
 
+I'm always up for a good collaboration: if you're building an app or a website and could use another pair of hands, [write to me](https://mazlai.github.io/infos-mfernandez/#contact).
+
 ### Selected projects
 
 <p align="center">
@@ -37,7 +39,7 @@ Each planet leads to its repository. The full list, with what I learned along th
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="./assets/stack-mobile.svg">
-    <img src="./assets/stack.svg" width="860" alt="Front-end: TypeScript, Angular, React, Next.js, Tailwind CSS. Back-end: PHP, Symfony, Node.js, Python, Django, Java, Spring. DevOps and quality: Docker, GitHub Actions, Linux, Nginx, Cypress. Data: PostgreSQL, MySQL, Oracle. Beyond the web: Unity, C#, Meta XR.">
+    <img src="./assets/stack.svg" width="860" alt="Front-end: HTML, CSS, JavaScript, TypeScript, Angular, React, Next.js, Bootstrap, Tailwind CSS. Back-end: PHP, Symfony, Node.js, Python, Django, C, Java, Spring, Thymeleaf. DevOps and quality: Git, GitHub Actions, Docker, Linux, Nginx, Bash, Cypress, PowerShell. Data: MySQL, PostgreSQL, SQLite, Oracle, SQL Server, Talend. Design and tools: Figma, Canva, Inkscape, GIMP, VS Code, IntelliJ, PyCharm, Vim. Beyond the web: Unity, C#, Meta XR.">
   </picture>
 </p>
 
